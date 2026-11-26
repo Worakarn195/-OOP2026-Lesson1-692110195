@@ -3,30 +3,38 @@
 // Write your code BELOW each TODO. Replace every ___ with real code.
 public class Shop {
     // TODO 1: fields - String name; Product[] items; int count
+    String name;
+    Product[] items;
+    int count ;
    
 
     // TODO 2: Constructor  this.name = name, items = new Product[5], count = 0
+    Shop (String name){
+        items = new Product[5];
+        count = 0;
+        this.name = name;
+    }
     
 
     // TODO 3: boolean addProduct(Product p)  put p at items[count], count++, return true
     //                                        return false when the shop is full
-    //     boolean addProduct(Product p) {
-    //         if (count == items.length) {   // no free slot left
-    //             return ___;
-    //         }
-    //         items[count] = p;              // put p in the next free slot
-    //         count++;
-    //         return ___;
-    //     }
+      boolean addProduct(Product p) {
+             if (count == items.length) {   // no free slot left
+                 return false;
+             }
+             items[count] = p;              // put p in the next free slot
+             count++;
+             return true;
+         }
 
     // TODO 4: double totalStockValue()       sum of totalValue() of the first count items
-    //     double totalStockValue() {
-    //         double sum = 0;
-    //         for (int i = 0; i < count; i++) {
-    //             sum = sum + items[i].___();
-    //         }
-    //         return sum;
-    //     }
+         double totalStockValue() {
+             double sum = 0;
+             for (int i = 0; i < count; i++) {
+                 sum = sum + items[i].totalValue();
+             }
+             return sum;
+         }
 
     // TODO 5: Product findByCode(String code) compare with .equals(), return null if not found
     //     Product findByCode(String code) {
